@@ -14,7 +14,7 @@ module.exports = {
     );
   },
   //----------------------------------
-  create: (data, callback) => {
+  createattendance: (data, callback) => {
     pool.query(
       "INSERT INTO attendance (userid, date, time, status, created_on, created_by) VALUES (?, ?, ?, ?, ?, ?)",
       [

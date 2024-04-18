@@ -3,9 +3,8 @@ const{
     getAchievementById,
     updateAchievement,
     deleteAchievement,
-    getAchievementById,
     getAchievements
-}= require("../model/notes.deo");
+}= require("../model/notes.dao");
 
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 module.exports = {
@@ -28,7 +27,7 @@ module.exports = {
       });
     },
 
-    getComputedStyle: (req, res) => {
+    getAchievementById: (req, res) => {
         const id = req.params.id;
         getAchievementById(id, (err, results) => {
           if (err) {
