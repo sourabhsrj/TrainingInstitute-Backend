@@ -3,7 +3,8 @@ const{
     getAchievementById,
     updateAchievement,
     deleteAchievement,
-    getAchievements
+    getAchievements,
+    getAllSkillSetByUserId
 }= require("../model/notes.dao");
 
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
@@ -92,6 +93,29 @@ module.exports = {
           return res.json({
             success: 1,
             message: "user deleted successfully",
+          });
+        });
+      },
+
+      getAllSkillSetByUserId: (req, res) => {
+        const userId = req.params.departmentId;
+        getAllSkillSetByUserId(userId, (err, results) => {
+          if (err) {
+            console.log(err);
+            return res.status(500).json({
+              success: 0,
+              message: "Database connection error",
+            });
+          }
+          if (!results) {
+            return res.status(404).json({
+              success: 0,
+              message: "No courses found for the department ID",
+            });
+          }
+          return res.status(200).json({
+            success: 1,
+            data: results,
           });
         });
       },
