@@ -2,7 +2,8 @@ const { createuser ,
     getuserbyuserid,
     getusers,
     updateuser,
-    deleteuser
+    deleteuser,
+    login
 }= require("../controller/user.controllers");
 
 const router = require("express").Router();
@@ -13,6 +14,8 @@ router.get("/",getusers);
 router.get("/:id",getuserbyuserid);
 router.patch("/",updateuser);
 router.delete("/",deleteuser);
+
+router.post("/login",login);
 // router.post("/login",login);
 
 module.exports=router;

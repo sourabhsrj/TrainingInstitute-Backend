@@ -5,6 +5,11 @@ const userrouter = require("./api/routes/users.router");
 app.use(express.json());
 
 app.use("/api/users",userrouter);
+app.use("/api/users/achievement",userrouter);
+app.use("/api/users",userrouter);
+app.use("/api/users",userrouter);
+app.use("/api/users",userrouter);
+app.use("/api/users",userrouter);
 
 
 

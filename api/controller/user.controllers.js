@@ -6,12 +6,31 @@ const {
   deleteuser,
   getuserbyuseremail,
 } = require("../model/user.dao");
-
+const pool = require("../../config/database");
 const { create } = require("../services/user.services");
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
+const express = require("express");
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 // const { sign } = require("jsonwebtoken");
 
 module.exports = {
+  login: async (req, res) => {
+    const { email, password } = req.body;
+
+    try {
+      const check = await pool.findOne({ email: email });
+
+      if (check) {
+        res.json("exist");
+      } else {
+        res.json("notexist");
+      }
+    } catch (e) {
+      res.json("fail");
+    }
+  },
   createuser: (req, res) => {
     const body = req.body;
     const salt = genSaltSync(10); // Corrected function name to genSaltSync
