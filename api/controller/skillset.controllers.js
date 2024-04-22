@@ -1,11 +1,11 @@
 const {
   createSkillSet,
   getSkillSets,
-  updateAchievement,
-  deleteAchievement,
+  updateSkillSet,
+  deleteSkillSet,
   getSkillSetById,
   getAllSkillSetByUserId,
-} = require("../model/skillset.services");
+} = require("../services/skillset.services");
 
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 module.exports = {
@@ -37,7 +37,7 @@ module.exports = {
       if (!results) {
         return res.json({
           success: 0,
-          message: "record not found",
+          message: "SkillSet record not found",
         });
       }
       return res.json({
@@ -61,25 +61,25 @@ module.exports = {
     });
   },
 
-  updateAchievement: (req, res) => {
+  updateSkillSet: (req, res) => {
     const body = req.body;
     const salt = genSaltSync(10); // Corrected function name to genSaltSync
     body.password = hashSync(body.password, salt); // Corrected function name to hashSync
-    updateAchievement(body, (err, results) => {
+    updateSkillSet(body, (err, results) => {
       if (err) {
         console.log(err);
         return;
       }
       return res.json({
         success: 1,
-        message: "updates successfully",
+        message: "updated successfully",
       });
     });
   },
 
-  deleteAchievement: (req, res) => {
+  deleteSkillSet: (req, res) => {
     const id = req.body;
-    deleteAchievement(data, (err, results) => {
+    deleteSkillSet(data, (err, results) => {
       if (err) {
         console.log(err);
         return;
@@ -92,7 +92,7 @@ module.exports = {
       }
       return res.json({
         success: 1,
-        message: "user deleted successfully",
+        message: "SkillSet deleted successfully",
       });
     });
   },
@@ -110,7 +110,7 @@ module.exports = {
       if (!results) {
         return res.status(404).json({
           success: 0,
-          message: "No courses found for the department ID",
+          message: "No Skillset found for the department ID",
         });
       }
       return res.status(200).json({
