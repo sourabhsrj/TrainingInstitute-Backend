@@ -19,12 +19,12 @@ const {
 const router = require("express").Router();
 // const {  checktoken }= require("../../auth/token_validation");
 
-router.post("/", createuser);
-router.get("/", getusers);
-router.get("/:id", getuserbyuserid);
-router.patch("/", updateuser);
-router.delete("/", deleteuser);
-router.get("/:emailId", getUserByEmailId);
+router.post("/users", createuser);
+router.get("/users", getusers);
+router.get("/users/:id", getuserbyuserid);
+router.patch("/users", updateuser);
+router.delete("/users", deleteuser);
+router.get("/users/:emailId", getUserByEmailId);
 
 router.post("/login", login);
 // router.post("/login",login);
@@ -33,7 +33,7 @@ router.post("/login", login);
 
 router.post("/department", createDepartment);
 router.get("/department", getDepartments);
-router.get("/department:id", getDepartmentById);
+router.get("/department/:id", getDepartmentById);
 router.patch("/department", updateDepartment);
 router.delete("/department", deleteDepartment);
 

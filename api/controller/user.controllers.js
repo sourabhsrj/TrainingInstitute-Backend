@@ -5,27 +5,62 @@ const {
   getUserById,
   updateUser,
   deleteUser,
+  getUserByuserEmail
 } = require("../services/user.services");
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 const express = require("express");
 
+
 // const { sign } = require("jsonwebtoken");
 
 module.exports = {
-  login: async (req, res) => {
+  login: (req, res) => {
     const { email, password } = req.body;
 
-    try {
-      const check = await pool.findOne({ email: email });
-
-      if (check) {
-        res.json("exist");
-      } else {
-        res.json("notexist");
-      }
-    } catch (e) {
-      res.json("fail");
+    
+    if (!email || !password) {
+      return res.status(400).json({
+        success: 0,
+        message: "Please provide both email and password",
+      });
     }
+
+    getUserByuserEmail(email, (err, user) => {
+      if (err) {
+        console.log(err);
+        return res.status(500).json({
+          success: 0,
+          message: "Database error",
+        });
+      }
+
+
+      if (!user) {
+        return res.status(404).json({
+          success: 0,
+          message: "User not found",
+        });
+      }
+
+
+      const passwordMatch = compareSync(password, user.password);
+      if (!passwordMatch) {
+        return res.status(401).json({
+          success: 0,
+          message: "Invalid email or password",
+        });
+      }
+
+      return res.status(200).json({
+        success: 1,
+        message: "Login successful",
+        user: {
+          userId: user.userId,
+          email: user.email,
+        
+        },
+      });
+    });
   },
   createuser: (req, res) => {
     const body = req.body;
