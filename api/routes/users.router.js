@@ -1,6 +1,6 @@
 const {
   createuser,
-  getuserbyuserid,
+  getUserByUserId,
   getUserByEmailId,
   getusers,
   updateuser,
@@ -21,7 +21,7 @@ const router = require("express").Router();
 
 router.post("/users", createuser);
 router.get("/users", getusers);
-router.get("/users/:id", getuserbyuserid);
+router.get("/users/:id", getUserByUserId);
 router.patch("/users", updateuser);
 router.delete("/users", deleteuser);
 router.get("/users/:emailId", getUserByEmailId);

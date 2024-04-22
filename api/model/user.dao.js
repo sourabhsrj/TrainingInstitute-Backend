@@ -22,7 +22,7 @@ module.exports = {
   },
   getusers: (callback) => {
     pool.query(
-      `select userId,firstname,lastname,gender,email,number from users`,
+      `select userId,firstname,lastname,gender,email,mobilenumber from users`,
       [],
       (error, results, fields) => {
         if (error) {
@@ -33,9 +33,9 @@ module.exports = {
     );
   },
 
-  getuserbyuserid: (id, callback) => {
+  getUserByUserId: (id, callback) => {
     pool.query(
-      `select userId,firstname,lastname,gender,email,number from users where userId =?`,
+      `select userId,firstname,lastname,gender,email,mobilenumber from users where userId =?`,
       [id],
       (error, results, fields) => {
         if (error) {
@@ -46,10 +46,10 @@ module.exports = {
     );
   },
 
-  getUserByEmailId: (id, callback) => {
+  getUserByEmailId: (emailId, callback) => {
     pool.query(
-      `select userId,firstname,lastname,gender,email,number from users where email =?`,
-      [id],
+      `select userId,firstname,lastname,gender,email,mobilenumber,password from users where email =?`,
+      [emailId],
       (error, results, fields) => {
         if (error) {
           return callback(error);
@@ -60,14 +60,14 @@ module.exports = {
   },
   updateuser: (data, callback) => {
     pool.query(
-      "update users set firstname=? ,lastname=?,gender=?,email=?,password=?,number=? where id =?",
+      "update users set firstname=? ,lastname=?,gender=?,email=?,password=?,mobilenumber=? where id =?",
       [
         data.first_name,
         data.last_name,
         data.gender,
         data.email,
         data.password,
-        data.number,
+        data.mobilenumber,
         data.id,
       ],
       (error, results, fields) => {
@@ -91,18 +91,4 @@ module.exports = {
       }
     );
   },
-
-  getuserbyuseremail:(email,callback)=>{
-      pool.query(
-          `select * from user where email =?`,
-
-          [email],
-          (error,results,fields)=>{
-              if(error){
-                  callback(error);
-              }
-              return callback(null,results[0]);
-          }
-      );
-  }
 };

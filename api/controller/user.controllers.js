@@ -5,13 +5,57 @@ const {
   getUserById,
   updateUser,
   deleteUser,
-  getUserByuserEmail,
+  getUserByEmailId,
 } = require("../services/user.services");
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 const express = require("express");
-
+const bcrypt = require("bcrypt");
 module.exports = {
-  login: async (req, res) => {},
+  login: async (req, res) => {
+    console.log("login");
+
+    const body = req.body;
+    const email = body.email;
+    const password = body.password;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        success: 0,
+        message: "Please provide both email and password",
+      });
+    }
+
+    try {
+      getUserByEmailId(email, async (err, results) => {
+        if (err) {
+          console.log(err);
+        }
+
+        if (!results) {
+          return res.json({
+            success: 0,
+            message: "record not found",
+          });
+        }
+        console.log(results.email);
+        const match = await bcrypt.compare(password, results.password);
+        console.log(match);
+        console.log(results.password);
+        if (results.email != email || !match) {
+          return res.json({
+            success: 0,
+            message: "Invalid MailId and Password",
+          });
+        }
+        return res.json({
+          success: 1,
+          message: results,
+        });
+      });
+    } catch (e) {
+      res.json("fail");
+    }
+  },
   createuser: (req, res) => {
     console.log("create user");
     const body = req.body;
@@ -31,12 +75,14 @@ module.exports = {
       });
     });
   },
-  getuserbyuserid: (req, res) => {
+  getUserByUserId: (req, res) => {
     const id = req.params.id;
+
     getUserById(id, (err, results) => {
       if (err) {
         console.log(err);
       }
+
       if (!results) {
         return res.json({
           success: 0,
@@ -49,6 +95,7 @@ module.exports = {
       });
     });
   },
+
   getusers: (req, res) => {
     getUsers((err, results) => {
       if (err) {

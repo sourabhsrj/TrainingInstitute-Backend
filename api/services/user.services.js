@@ -10,11 +10,11 @@ module.exports = {
   },
 
   getUserById: (userId, callback) => {
-   return userDao.getuserbyuserid(userId, callback);
+    return userDao.getUserByUserId(userId, callback);
   },
   getUserByEmailId: (emailId, callback) => {
     return userDao.getUserByEmailId(emailId, callback);
-   },
+  },
   updateUser: (userData, callback) => {
     userDao.updateuser(userData, callback);
   },
