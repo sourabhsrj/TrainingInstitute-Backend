@@ -2,19 +2,19 @@ const coursesDao = require("../model/courses.dao");
 
 module.exports = {
   createCourse: (userData, callback) => {
-    coursesDao.createCourse(userData, callback);
+    return coursesDao.createCourse(userData, callback);
   },
 
   getCourses: (callback) => {
-    coursesDao.getCourses(callback);
+    return coursesDao.getCourses(callback);
   },
 
   getCourseById: (courseId, callback) => {
-    coursesDao.getCourseById(courseId, callback);
+    return coursesDao.getCourseById(courseId, callback);
   },
 
   updateCourse: (userData, callback) => {
-    coursesDao.updateCourse(userData, callback);
+    return coursesDao.updateCourse(userData, callback);
   },
 
   deleteCourse: (courseId, callback) => {
@@ -23,5 +23,5 @@ module.exports = {
 
   getCourseDetailsByDepartmentId: (departmentId, callback) => {
     coursesDao.getCourseDetailsByDepartmentId(departmentId, callback);
-  }
+  },
 };

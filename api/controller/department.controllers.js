@@ -4,7 +4,7 @@ const {
   updateDepartment,
   deleteDepartment,
   getDepartments,
-} = require("../model/department.dao");
+} = require("../services/department.services");
 
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 module.exports = {
