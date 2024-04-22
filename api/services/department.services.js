@@ -13,10 +13,10 @@ module.exports = {
     return departmentDao.getDepartmentById(departmentId, callback);
   },
   updateDepartment: (departmentData, callback) => {
-    departmentDao.updateDepartment(departmentData, callback);
+    return departmentDao.updateDepartment(departmentData, callback);
   },
 
   deleteDepartment: (departmentId, callback) => {
-    departmentDao.deleteDepartment(departmentId, callback);
+    return departmentDao.deleteDepartment(departmentId, callback);
   },
 };

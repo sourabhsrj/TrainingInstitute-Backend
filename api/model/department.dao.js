@@ -14,7 +14,7 @@ module.exports = {
       }
     );
   },
-  
+
   getDepartments: (callback) => {
     pool.query(
       "SELECT departmentId, department_name, image_url, status FROM department",
@@ -39,12 +39,26 @@ module.exports = {
       }
     );
   },
-  
+
   updateDepartment: (data, callback) => {
-    const { department_name, image_url, status, updated_on, updated_by, departmentId } = data;
+    const {
+      department_name,
+      image_url,
+      status,
+      updated_on,
+      updated_by,
+      departmentId,
+    } = data;
     pool.query(
       "UPDATE department SET department_name = ?, image_url = ?, status = ?, updated_on = ?, updated_by = ? WHERE departmentId = ?",
-      [department_name, image_url, status, updated_on, updated_by, departmentId],
+      [
+        department_name,
+        image_url,
+        status,
+        updated_on,
+        updated_by,
+        departmentId,
+      ],
       (error, results) => {
         if (error) {
           return callback(error);
