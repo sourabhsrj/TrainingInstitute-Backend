@@ -13,12 +13,15 @@ const express = require("express");
 
 module.exports = {
   login: async (req, res) => {
-    const { email, password } = req.body;
+    const body = req.body;
 
+    const salt = genSaltSync(10);
+    body.password = hashSync(body.password, salt);
+    console.log("login");
     try {
-      const check = await pool.findOne({ email: email });
+      const check = this.getUserByEmailId(body.email);
 
-      if (check) {
+      if (check.email) {
         res.json("exist");
       } else {
         res.json("notexist");
@@ -28,6 +31,7 @@ module.exports = {
     }
   },
   createuser: (req, res) => {
+    console.log("create user");
     const body = req.body;
     const salt = genSaltSync(10); // Corrected function name to genSaltSync
     body.password = hashSync(body.password, salt); // Corrected function name to hashSync

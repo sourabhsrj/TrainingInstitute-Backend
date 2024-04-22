@@ -1,23 +1,23 @@
-const achievementDao = require("../model/achievement.dao");
+const achievementDao = require("../model/achivement.dao");
 
 module.exports = {
   createAchievement: (userData, callback) => {
-    achievementDao.createAchievement(userData, callback);
+    return achievementDao.createAchievement(userData, callback);
   },
 
   getAchievements: (callback) => {
-    achievementDao.getAchievements(callback);
+    return achievementDao.getAchievements(callback);
   },
 
   getAchievementById: (achievementId, callback) => {
-    achievementDao.getAchievementById(achievementId, callback);
+    return achievementDao.getAchievementById(achievementId, callback);
   },
 
   updateAchievement: (userData, callback) => {
-    achievementDao.updateAchievement(userData, callback);
+    return achievementDao.updateAchievement(userData, callback);
   },
 
   deleteAchievement: (achievementId, callback) => {
-    achievementDao.deleteAchievement(achievementId, callback);
-  }
+    return achievementDao.deleteAchievement(achievementId, callback);
+  },
 };

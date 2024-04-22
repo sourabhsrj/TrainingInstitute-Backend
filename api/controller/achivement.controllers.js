@@ -4,7 +4,7 @@ const {
   updateAchievement,
   deleteAchievement,
   getAchievements,
-} = require("../model/achivement.dao");
+} = require("../services/achievements.services");
 
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 module.exports = {
