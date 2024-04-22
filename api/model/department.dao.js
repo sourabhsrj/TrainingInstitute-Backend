@@ -3,8 +3,8 @@ const pool = require("../../config/database");
 module.exports = {
   createDepartment: (data, callback) => {
     pool.query(
-      "INSERT INTO department (department_name, status, created_on, created_by) VALUES (?, ?, ?, ?)",
-      [data.department_name, data.status, data.created_on, data.created_by],
+      "INSERT INTO department (department_name,image_url, status, created_by) VALUES (?, ?, ?, ?)",
+      [data.department_name, data.image_url, data.status, data.created_by],
       (error, results, fields) => {
         if (error) {
           return callback(error);
@@ -15,7 +15,7 @@ module.exports = {
   },
   getDepartments: (callback) => {
     pool.query(
-      `SELECT id, department_name, status FROM department`,
+      `select departmentId,department_name,image_url,status from department`,
       [],
       (error, results, fields) => {
         if (error) {
@@ -28,7 +28,7 @@ module.exports = {
 
   getDepartmentById: (id, callback) => {
     pool.query(
-      `SELECT id, department_name, status FROM department WHERE id = ?`,
+      `SELECT departmentId,department_name,image_url,status FROM department WHERE departmentId = ?`,
       [id],
       (error, results, fields) => {
         if (error) {
@@ -40,13 +40,14 @@ module.exports = {
   },
   updateDepartment: (data, callback) => {
     pool.query(
-      "UPDATE department SET department_name = ?, status = ?, updated_on = ?, updated_by = ? WHERE id = ?",
+      "UPDATE department SET department_name = ?,image_url=?, status = ?, updated_on = ?, updated_by = ? WHERE departmentId = ?",
       [
         data.department_name,
+        data.image_url,
         data.status,
         data.updated_on,
         data.updated_by,
-        data.id,
+        data.departmentId,
       ],
       (error, results, fields) => {
         if (error) {
@@ -59,7 +60,7 @@ module.exports = {
 
   deleteDepartment: (id, callback) => {
     pool.query(
-      `DELETE FROM department WHERE id = ?`,
+      `DELETE FROM department WHERE departmentId = ?`,
       [id],
       (error, results, fields) => {
         if (error) {

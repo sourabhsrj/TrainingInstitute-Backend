@@ -23,5 +23,5 @@ module.exports = {
 
   getAllSkillSetByUserId: (userId, callback) => {
     skillsetDao.getAllSkillSetByUserId(userId, callback);
-  }
+  },
 };

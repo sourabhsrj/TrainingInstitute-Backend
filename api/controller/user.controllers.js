@@ -1,18 +1,14 @@
-const {
-  //   create,
-  getuserbyuserid,
-  getusers,
-  updateuser,
-  deleteuser,
-  getuserbyuseremail,
-} = require("../model/user.dao");
 const pool = require("../../config/database");
-const { create } = require("../services/user.services");
+const {
+  createUser,
+  getUsers,
+  getUserById,
+  updateUser,
+  deleteUser,
+} = require("../services/user.services");
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 const express = require("express");
-const app = express();
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+
 // const { sign } = require("jsonwebtoken");
 
 module.exports = {
@@ -35,7 +31,7 @@ module.exports = {
     const body = req.body;
     const salt = genSaltSync(10); // Corrected function name to genSaltSync
     body.password = hashSync(body.password, salt); // Corrected function name to hashSync
-    create(body, (err, results) => {
+    createUser(body, (err, results) => {
       if (err) {
         console.log(err);
         return res.status(500).json({
@@ -51,7 +47,7 @@ module.exports = {
   },
   getuserbyuserid: (req, res) => {
     const id = req.params.id;
-    getuserbyuserid(id, (err, results) => {
+    getUserById(id, (err, results) => {
       if (err) {
         console.log(err);
       }
@@ -68,7 +64,7 @@ module.exports = {
     });
   },
   getusers: (req, res) => {
-    getusers((err, results) => {
+    getUsers((err, results) => {
       if (err) {
         console.log(err);
         return;
@@ -85,7 +81,7 @@ module.exports = {
     const body = req.body;
     const salt = genSaltSync(10); // Corrected function name to genSaltSync
     body.password = hashSync(body.password, salt); // Corrected function name to hashSync
-    updateuser(body, (err, results) => {
+    updateUser(body, (err, results) => {
       if (err) {
         console.log(err);
         return;
@@ -98,7 +94,7 @@ module.exports = {
   },
   deleteuser: (req, res) => {
     const id = req.body;
-    deleteuser(data, (err, results) => {
+    deleteUser(data, (err, results) => {
       if (err) {
         console.log(err);
         return;
@@ -112,6 +108,25 @@ module.exports = {
       return res.json({
         success: 1,
         message: "user deleted successfully",
+      });
+    });
+  },
+
+  getUserByEmailId: (req, res) => {
+    const id = req.params.emailId;
+    getUserByEmailId(id, (err, results) => {
+      if (err) {
+        console.log(err);
+      }
+      if (!results) {
+        return res.json({
+          success: 0,
+          message: "record not found",
+        });
+      }
+      return res.json({
+        success: 1,
+        message: results,
       });
     });
   },

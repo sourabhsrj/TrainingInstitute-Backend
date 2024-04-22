@@ -22,7 +22,7 @@ module.exports = {
   },
   getusers: (callback) => {
     pool.query(
-      `select id,firstname,lastname,gender,email,mobilenumber from users`,
+      `select userId,firstname,lastname,gender,email,mobilenumber from users`,
       [],
       (error, results, fields) => {
         if (error) {
@@ -35,7 +35,20 @@ module.exports = {
 
   getuserbyuserid: (id, callback) => {
     pool.query(
-      `select id,firstname,lastname,gender,email,mobilenumber from users where id =?`,
+      `select userId,firstname,lastname,gender,email,mobilenumber from users where userId =?`,
+      [id],
+      (error, results, fields) => {
+        if (error) {
+          return callback(error);
+        }
+        return callback(null, results[0]);
+      }
+    );
+  },
+
+  getUserByEmailId: (id, callback) => {
+    pool.query(
+      `select userId,firstname,lastname,gender,email,mobilenumber from users where email =?`,
       [id],
       (error, results, fields) => {
         if (error) {
