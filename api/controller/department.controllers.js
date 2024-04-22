@@ -6,12 +6,9 @@ const {
   getDepartments,
 } = require("../services/department.services");
 
-const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 module.exports = {
   createDepartment: (req, res) => {
     const body = req.body;
-    const salt = genSaltSync(10); // Corrected function name to genSaltSync
-    // body.password = hashSync(body.password, salt); // Corrected function name to hashSync
     createDepartment(body, (err, results) => {
       if (err) {
         console.log(err);
@@ -21,13 +18,14 @@ module.exports = {
         });
       }
       return res.status(200).json({
-        success: 1, // Changed to 1 for success
+        success: 1,
         data: results,
       });
     });
   },
 
   getDepartmentById: (req, res) => {
+    console.log("getdaprtmentbyid");
     const id = req.params.id;
     getDepartmentById(id, (err, results) => {
       if (err) {
@@ -47,13 +45,16 @@ module.exports = {
   },
 
   getDepartments: (req, res) => {
+    console.log("getdaprtments");
     getDepartments((err, results) => {
       if (err) {
         console.log(err);
-        return;
+        return res.status(500).json({
+          success: 0,
+          message: "Database connection error",
+        });
       }
-
-      return res.json({
+      return res.status(200).json({
         success: 1,
         message: results,
       });
@@ -62,12 +63,13 @@ module.exports = {
 
   updateDepartment: (req, res) => {
     const body = req.body;
-    const salt = genSaltSync(10); // Corrected function name to genSaltSync
-    body.password = hashSync(body.password, salt); // Corrected function name to hashSync
     updateDepartment(body, (err, results) => {
       if (err) {
         console.log(err);
-        return;
+        return res.status(500).json({
+          success: 0,
+          message: "Database connection error",
+        });
       }
       return res.json({
         success: 1,
@@ -77,21 +79,24 @@ module.exports = {
   },
 
   deleteDepartment: (req, res) => {
-    const id = req.body;
-    deleteDepartment(data, (err, results) => {
+    const id = req.body.id; // Assuming id is passed in the body
+    deleteDepartment(id, (err, results) => {
       if (err) {
         console.log(err);
-        return;
+        return res.status(500).json({
+          success: 0,
+          message: "Database connection error",
+        });
       }
       if (!results) {
-        return res.json({
+        return res.status(404).json({
           success: 0,
           message: "record not found",
         });
       }
-      return res.json({
+      return res.status(200).json({
         success: 1,
-        message: "user deleted successfully",
+        message: "department deleted successfully",
       });
     });
   },
