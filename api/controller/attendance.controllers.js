@@ -11,8 +11,8 @@ const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 module.exports = {
     createattendance: (req, res) => {
       const body = req.body;
-      const salt = genSaltSync(10); 
-      body.password = hashSync(body.password, salt); 
+      // const salt = genSaltSync(10); 
+      // body.password = hashSync(body.password, salt); 
       createattendance(body, (err, results) => {
         if (err) {
           console.log(err);
@@ -51,6 +51,7 @@ module.exports = {
       },
 
     getAttendanceById: (req, res) => {
+      console.log("attendance called")
         const id = req.params.id;
         getAttendanceById(id, (err, results) => {
           if (err) {
@@ -85,8 +86,8 @@ module.exports = {
 
       updateAttendance: (req, res) => {
         const body = req.body;
-        const salt = genSaltSync(10); // Corrected function name to genSaltSync
-        body.password = hashSync(body.password, salt); // Corrected function name to hashSync
+        // const salt = genSaltSync(10); // Corrected function name to genSaltSync
+        // body.password = hashSync(body.password, salt); // Corrected function name to hashSync
         updateAttendance(body, (err, results) => {
           if (err) {
             console.log(err);
@@ -100,22 +101,26 @@ module.exports = {
       },
 
       deleteAttendance: (req, res) => {
-        const id = req.body;
-        deleteAttendance(data, (err, results) => {
-          if (err) {
-            console.log(err);
-            return;
-          }
-          if (!results) {
+        const id = req.body.attendanceid; // Get the attendance ID from req.body
+        deleteAttendance(id, (err, results) => { // Pass the attendance ID to deleteAttendance function
+            if (err) {
+                console.log(err);
+                return res.status(500).json({
+                    success: 0,
+                    message: "Database error",
+                });
+            }
+            if (!results || results.affectedRows === 0) { // Check if no rows were affected
+                return res.json({
+                    success: 0,
+                    message: "Record not found",
+                });
+            }
             return res.json({
-              success: 0,
-              message: "record not found",
+                success: 1,
+                message: "Attendance deleted successfully",
             });
-          }
-          return res.json({
-            success: 1,
-            message: "user deleted successfully",
-          });
         });
-      },
+    }
+    
 }

@@ -3,7 +3,7 @@ const pool = require("../../config/database");
 module.exports = {
   getAttendanceByUserId: (userId, callback) => {
     pool.query(
-      `SELECT id, userid, date, time, status FROM Attendance WHERE userid = ?`,
+      `SELECT attendanceid, userid, date, time, status FROM Attendance WHERE userid = ?`,
       [userId],
       (error, results, fields) => {
         if (error) {
@@ -35,7 +35,7 @@ module.exports = {
   },
   getAttendance: (callback) => {
     pool.query(
-      `SELECT id, userid, date, time, status FROM attendance`,
+      `SELECT attendanceid, userid, date, time, status FROM attendance`,
       [],
       (error, results, fields) => {
         if (error) {
@@ -48,19 +48,23 @@ module.exports = {
 
   getAttendanceById: (id, callback) => {
     pool.query(
-      `SELECT id, userid, date, time, status FROM attendance WHERE id = ?`,
+      `SELECT attendanceid, userid, date, time, status FROM attendance WHERE attendanceid = ?`,
       [id],
-      (error, results, fields) => {
+      (error, results) => {
         if (error) {
           return callback(error);
+        }
+        if (results.length === 0) {
+          return callback(null, null); // Return null if attendance not found
         }
         return callback(null, results[0]);
       }
     );
-  },
+},
+
   updateAttendance: (data, callback) => {
     pool.query(
-      "UPDATE attendance SET userid = ?, date = ?, time = ?, status = ?, updated_on = ?, updated_by = ? WHERE id = ?",
+      "UPDATE attendance SET userid = ?, date = ?, time = ?, status = ?, created_on = ?, created_by = ? WHERE attendanceid = ?",
       [
         data.userid,
         data.date,
@@ -81,7 +85,7 @@ module.exports = {
 
   deleteAttendance: (id, callback) => {
     pool.query(
-      `DELETE FROM attendance WHERE id = ?`,
+      `DELETE FROM attendance WHERE attendanceid = ?`,
       [id],
       (error, results, fields) => {
         if (error) {
