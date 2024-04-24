@@ -3,7 +3,7 @@ const pool = require("../../config/database");
 module.exports = {
   getCourseDetailsByDepartmentId: (departmentId, callback) => {
     pool.query(
-      `SELECT id, topic, duration, category FROM courses WHERE department_id = ?`,
+      `SELECT topic_name, department_id,status,created_by FROM courses WHERE department_id = ?`,
       [departmentId],
       (error, results, fields) => {
         if (error) {
@@ -16,8 +16,8 @@ module.exports = {
 
   createCourse: (data, callback) => {
     pool.query(
-      "INSERT INTO courses (topic, duration, category, department_id) VALUES (?, ?, ?, ?)",
-      [data.topic, data.duration, data.category, data.department_id],
+      "INSERT INTO courses (topic_name, department_id,status,created_by) VALUES ( ?, ?,?,?)",
+      [data.topic_name, data.department_id, data.status, data.created_by],
       (error, results, fields) => {
         if (error) {
           return callback(error);
@@ -28,7 +28,7 @@ module.exports = {
   },
   getCourses: (callback) => {
     pool.query(
-      `SELECT id, topic, duration, category, department_id FROM courses`,
+      `SELECT topic_name, department_id,status,created_by FROM courses`,
       [],
       (error, results, fields) => {
         if (error) {
@@ -54,13 +54,7 @@ module.exports = {
   updateCourse: (data, callback) => {
     pool.query(
       "UPDATE courses SET topic = ?, duration = ?, category = ?, department_id = ? WHERE id = ?",
-      [
-        data.topic,
-        data.duration,
-        data.category,
-        data.department_id,
-        data.id,
-      ],
+      [data.topic, data.duration, data.category, data.department_id, data.id],
       (error, results, fields) => {
         if (error) {
           return callback(error);

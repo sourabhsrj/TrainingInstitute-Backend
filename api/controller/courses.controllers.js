@@ -36,8 +36,8 @@ module.exports = {
 
   createCourse: (req, res) => {
     const body = req.body;
-    const salt = genSaltSync(10); // Corrected function name to genSaltSync
-    body.password = hashSync(body.password, salt); // Corrected function name to hashSync
+    // const salt = genSaltSync(10); // Corrected function name to genSaltSync
+    // body.password = hashSync(body.password, salt); // Corrected function name to hashSync
     createCourse(body, (err, results) => {
       if (err) {
         console.log(err);
