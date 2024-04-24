@@ -3,7 +3,7 @@ const pool = require("../../config/database");
 module.exports = {
   getCourseDetailsByDepartmentId: (departmentId, callback) => {
     pool.query(
-      `SELECT topic_name, department_id,status,created_by FROM courses WHERE department_id = ?`,
+      `SELECT courseId, topic_name, department_id,status,created_by FROM courses WHERE department_id = ?`,
       [departmentId],
       (error, results, fields) => {
         if (error) {
@@ -28,7 +28,7 @@ module.exports = {
   },
   getCourses: (callback) => {
     pool.query(
-      `SELECT topic_name, department_id,status,created_by FROM courses`,
+      `SELECT courseId, topic_name, department_id,status,created_by FROM courses`,
       [],
       (error, results, fields) => {
         if (error) {
@@ -41,7 +41,7 @@ module.exports = {
 
   getCourseById: (id, callback) => {
     pool.query(
-      `SELECT id, topic, duration, category, department_id FROM courses WHERE id = ?`,
+      `SELECT courseId, topic_name, department_id,status,created_by FROM courses WHERE courseId = ?`,
       [id],
       (error, results, fields) => {
         if (error) {

@@ -12,8 +12,8 @@ const router = require("express").Router();
 
 router.post("/course", createCourse);
 router.get("/course", getCourses);
-router.get("/course:id", getCourseById);
-router.get("/course:departmentId", getCourseDetailsByDepartmentId);
+router.get("/course/:id", getCourseById);
+// router.get("/course:departmentId", getCourseDetailsByDepartmentId);
 router.patch("/course", updateCourse);
 router.delete("/course", deleteCourse);
 
