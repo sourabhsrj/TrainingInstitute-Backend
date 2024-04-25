@@ -10,6 +10,7 @@ const {
 const { genSaltSync, hashSync, compareSync } = require("bcrypt");
 const express = require("express");
 const bcrypt = require("bcrypt");
+
 module.exports = {
   login: async (req, res) => {
     console.log("login");
@@ -17,6 +18,9 @@ module.exports = {
     const body = req.body;
     const email = body.email;
     const password = body.password;
+
+    // console.log(body.email);
+    // console.log(body.password);
 
     if (!email || !password) {
       return res.status(400).json({
@@ -37,21 +41,17 @@ module.exports = {
             message: "record not found",
           });
         }
-        console.log(results.email);
-        const match = await bcrypt.compare(password, results.password);
+        // console.log(results.email);
+        // console.log(body.password[0]);
+        const match = await bcrypt.compare(body.password[0], results.password);
         console.log(match);
-        console.log(results.password);
         if (results.email != email || !match) {
           return res.json({
             success: 0,
             message: "Invalid MailId and Password",
           });
         }
-        return res.json({
-          success: 1,
-          body: results,
-          message: "sucessful",
-        });
+        return res.json("sucessful");
       });
     } catch (e) {
       res.json("fail");
